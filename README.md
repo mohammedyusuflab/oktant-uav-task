@@ -24,8 +24,7 @@ Bu depo, OKTANT UAV yazılım ekibi Ortak Görev'i için hazırlanmıştır; yal
   the other two in green) with name, confidence and FPS, plus tracking.
   The target is found in 346 / 346 frames.
 
-## Repository
-| Folder | Content |
+## Repository**Result video:** [result_linked_h264.mp4](https://github.com/mohammedyusuflab/oktant-uav-task/releases/tag/v1.0) (Releases, v1.0)| Folder | Content |
 |---|---|
 | `sim/` | `takeoff_hover_land.py` (pymavlink flight script) |
 | `vision/` | detection and tracking code, `detections.json` |
