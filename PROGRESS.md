@@ -7,10 +7,10 @@
 | 2. ArduPilot SITL (copter built, EKF and GPS OK) | Tested and verified |
 | 3. Gazebo Harmonic + ArduPilot link (headless) | Tested and verified |
 | 4. Takeoff to 5 m, hover, land (sim/takeoff_hover_land.py) | Tested and verified |
-| 5. Video detection | Not started |
-| 6. Box + label + confidence + FPS | Not started |
-| 7. Bonus: tracking | Not started |
-| 8. Documentation and final video | Not started |
+| 5. Video detection (tiled YOLOv8n, all 3 cars) | Tested and verified |
+| 6. Box + label + confidence + FPS | Tested and verified |
+| 7. Bonus: tracking (ByteTrack + offline tracklet linking) | Tested and verified |
+| 8. Documentation, drone visual view, final handover | In progress |
 
 ## Open items
 - Phase 4: about 18 s held at ~5 m before descent started; cause not yet investigated.
