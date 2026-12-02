@@ -13,6 +13,6 @@
 | 8. Documentation, drone visual view, final handover | In progress |
 
 ## Open items
-- Phase 4: about 18 s held at ~5 m before descent started; cause not yet investigated.
-- Phase 4: PASS check only verifies climb, not landing.
-- Phase 3: visual view of the drone (noVNC) not yet tried.
+- Phase 4: a 18-41 s hold at ~5 m after LAND is accepted (mode confirmed at 0.0 s; delay grows when the simulation is slower, so it is simulation-time, exact cause not measured).
+- Phase 4: PASS now also requires landing and disarm (verified, see docs/flight_log_landing_verified.csv).
+- Phase 3: visual view of the drone works through Xvfb + noVNC (slow, software rendering; verified by eye).

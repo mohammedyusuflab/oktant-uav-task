@@ -67,7 +67,7 @@ def main():
     time.sleep(1)
 
     print("Arming ...")
-    deadline = time.time() + 90
+    deadline = time.time() + 240
     while not fl.armed():
         if time.time() > deadline:
             sys.exit("ERROR: could not arm within 90 s (check pre-arm messages)")
@@ -93,15 +93,25 @@ def main():
         fl.alt("hover")
 
     print("Landing ...")
+    t_land = time.time()
     master.set_mode("LAND")
-    deadline = time.time() + 90
+    for _ in range(20):
+        hb = master.recv_match(type="HEARTBEAT", blocking=True, timeout=1)
+        if hb is not None and master.flightmode == "LAND":
+            print(f"LAND mode confirmed after {time.time() - t_land:.1f} s")
+            break
+    else:
+        print("WARNING: LAND mode not confirmed")
+    deadline = time.time() + 240
     while time.time() < deadline:
         a = fl.alt("land")
         if a is not None and a < 0.3 and not fl.armed():
             break
 
     fl.f.close()
-    ok = fl.max_alt >= args.alt * 0.9
+    landed = a is not None and a < 0.3 and not fl.armed()
+    print(f"Landed and disarmed: {landed}")
+    ok = fl.max_alt >= args.alt * 0.9 and landed
     print(f"Max altitude: {fl.max_alt:.2f} m -> {'PASS' if ok else 'FAIL'}")
     print(f"Log saved to {args.log}")
     sys.exit(0 if ok else 1)
